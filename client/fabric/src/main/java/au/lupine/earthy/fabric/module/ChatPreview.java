@@ -35,7 +35,7 @@ public final class ChatPreview extends Module {
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
             Session session = Session.getInstance();
             if (!session.isPlayerOnEarthMC()) {
-                logger.warn("[ChatPreview] Player not EMC!");
+                logger.warn("[ChatPreview] Player not on EMC!");
                 return;
             }
 

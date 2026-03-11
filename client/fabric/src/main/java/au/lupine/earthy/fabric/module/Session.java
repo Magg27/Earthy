@@ -2,6 +2,7 @@ package au.lupine.earthy.fabric.module;
 
 import au.lupine.earthy.fabric.object.base.Module;
 import au.lupine.earthy.fabric.object.base.Tickable;
+import com.mojang.brigadier.tree.LiteralCommandNode;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -33,4 +34,12 @@ public final class Session extends Module {
 
         return ip.endsWith("earthmc.net");
     }
-}
+    public boolean isPlayerInHubWorld() {
+        ClientPacketListener connection = Minecraft.getInstance().getConnection();
+        if (connection == null) return true;
+        var root = connection.getCommands().getRoot();
+        LiteralCommandNode<?> townCommand = (LiteralCommandNode<?>) root.getChild("town");
+        return townCommand == null;
+    }}
+
+

@@ -11,6 +11,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import static au.lupine.earthy.fabric.object.config.Config.server;
+
 public final class AutoHUD extends Module {
     private static AutoHUD instance;
     private static final Logger logger = EarthyFabric.getLogger();
@@ -32,16 +34,24 @@ public final class AutoHUD extends Module {
             scheduler.schedule(() -> {
                 if (!session.isPlayerOnEarthMC()) {
                     logger.warn("[AutoHUD] Player not on EMC!");
+                    scheduler.shutdown();
+                    return;
+                }
+                if (session.isPlayerInHubWorld()) {
+                    logger.warn("[AutoHUD] Player not on " + server.substring(0,1).toUpperCase() + server.substring(1) + "!");
+                    scheduler.shutdown();
                     return;
                 }
 
                 HUDType hud = Config.autoHUD;
-                if (hud.equals(HUDType.NONE)) {
-                    logger.warn("[AutoHUD] HUD is Nonee");
+                if (hud == HUDType.NONE) {
+                    logger.warn("[AutoHUD] HUD is None");
+                    scheduler.shutdown();
                     return;
                 }
 
                 handler.sendCommand(hud.getCommand());
+                scheduler.shutdown();
                 logger.info("[AutoHUD] Sent the command");
             }, 6L, TimeUnit.SECONDS);
         });

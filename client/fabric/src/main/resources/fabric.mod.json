@@ -16,7 +16,7 @@
     "homepage": "https://lupine.au",
     "discord": "https://discord.gg/ey6ZvnwAJp"
   },
-  "license": "ARR",
+  "license": "GPL",
   "icon": "assets/earthy/icon.png",
   "environment": "client",
   "entrypoints": {

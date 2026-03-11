@@ -38,7 +38,7 @@ public final class Cache extends Module {
 
             scheduler.schedule(() -> {
                 if (!session.isPlayerOnEarthMC()) {
-                    logger.warn("[Cache] [Scheduler] Player not EMC!");
+                    logger.warn("[Cache] [Scheduler] Player not on EMC!");
                     return;
                 }
                 updateCachedPlayers();
@@ -51,7 +51,7 @@ public final class Cache extends Module {
 
         Tickable.register(() -> {
             if (!session.isPlayerOnEarthMC()) {
-                logger.warn("[Cache] [Tickable] Player not EMC!");
+                logger.warn("[Cache] [Tickable] Player not on EMC!");
                 return;
             }
 

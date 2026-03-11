@@ -30,7 +30,7 @@ public final class OverfishingWarning extends Module {
         ClientReceiveMessageEvents.GAME.register((message, overlay) -> {
             Session session = Session.getInstance();
             if (!session.isPlayerOnEarthMC()) {
-                logger.warn("[Overfishing] Player not EMC!");
+                logger.warn("[Overfishing] Player not on EMC!");
                 return;
             }
 
