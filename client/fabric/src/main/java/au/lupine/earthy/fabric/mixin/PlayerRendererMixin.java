@@ -37,6 +37,7 @@ public abstract class PlayerRendererMixin extends LivingEntityRenderer<AbstractC
     private void inject(AvatarRenderState state, PoseStack poseStack, SubmitNodeCollector collector, CameraRenderState camera, CallbackInfo ci) {
         Session session = Session.getInstance();
         if (!session.isPlayerOnEarthMC()) return;
+        if (session.isPlayerInHubWorld()) return;
         if (!Config.showAffiliationAboveHead) return;
         if (state.nameTag == null) return; // This Mixin is fired in inventory screen too
 

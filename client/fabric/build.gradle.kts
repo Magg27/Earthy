@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    include(implementation("com.github.jwkerr:EMCAPIClient:e36d646791")!!)
+    include(implementation("com.github.magg27:EMCAPIClient:a22eecd")!!)
 
     minecraft("com.mojang:minecraft:$minecraft_version")
     mappings(loom.officialMojangMappings())

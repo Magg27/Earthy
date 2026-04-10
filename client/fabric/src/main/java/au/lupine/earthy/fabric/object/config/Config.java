@@ -28,7 +28,7 @@ public class Config {
     @SerialEntry
     @AutoGen(category = SETTINGS)
     @StringField
-    public static String server = "aurora";
+    public static String server = "nostra";
 
     @SerialEntry
     @AutoGen(category = SETTINGS)
